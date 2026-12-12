@@ -502,7 +502,7 @@ const SpecDesc specIsobmff = {
 
         boxCheck(root, out, { FOURCC("mfra") }, { FOURCC("root") }, { 0, 1 });
         boxCheck(root, out, { FOURCC("tfra") }, { FOURCC("mfra") }, { 0, 1 }); // TODO: one per track
-        boxCheck(root, out, { FOURCC("mfro") }, { FOURCC("mfra") }, { 1, 1 });
+        boxCheck(root, out, { FOURCC("mfro") }, { FOURCC("mfra") }, { 0, 1 });
 
         boxCheck(root, out, { FOURCC("mdat") }, { FOURCC("root") }, { 0, INT32_MAX });
         boxCheck(root, out, { FOURCC("free") }, { FOURCC("root") }, { 0, INT32_MAX });
