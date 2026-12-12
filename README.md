@@ -1,4 +1,20 @@
-# Compliance Warden - a pluggable compliance checker (ISOBMFF, HEIF/MIAF/AVIF, AV1 HDR10+, AV1-ISOBMFF)
+# Compliance Warden - a pluggable compliance checker
+
+## Supported specifications
+
+| name | Specification |
+| --- | --- |
+| `isobmff` | ISO Base Media File Format (ISOBMFF, MPEG-4 Part 12 | ISO/IEC 14496-12, 6th+FDAM1+FDAM2+COR1-R4) |
+| `av1hdr10plus` | [AV1 HDR10+ Metadata](https://aomediacodec.github.io/av1-hdr10plus/)) |
+| `av1isobmff` | [AV1 ISOBMFF Binding v1.2.0](https://aomediacodec.github.io/av1-isobmff/v1.2.0.html) |
+| `miaf` | Multi-Image Application Format (MPEG-A Part 22, ISO/IEC 23000-22:2019) |
+| `avif` | [AV1 Image File Format (AVIF) v1.2.0](https://aomediacodec.github.io/av1-avif/v1.2.0.html), 8 January 2025 |
+| `heif` | High Efficiency Image File Format (HEIF) (ISO/IEC 23008-12, 2nd edition) |
+| `iamf` | [Immersive Audio Model and Formats (IAMF) v1.1.0](https://aomediacodec.github.io/iamf/v1.1.0.html) |
+| `iamf_isobmff` | IAMF in ISOBMFF |
+| `gimi` | GEOINT Imagery Media for ISR (NGA.STND.0076) |
+
+CW is mainly [sponsored](#Acknowledgments) by companies and standardization groups to validate specific versions of specifications they develop or use.
 
 ## Introduction
 
@@ -32,79 +48,13 @@ Usage:
     -h, --help                              Print usage and exit
 ```
 
-### Specifications
-
-CW is mainly [sponsored](#Acknowledgments) by companies and standardization groups to validate specific versions of specifications they develop or use.
+### Specification versioning
 
 The master branch only references official specifications. Draft versions or updates are meant to be in separate branches. To know more please read the [design principles](https://github.com/gpac/ComplianceWarden/issues/55#issuecomment-1517063130).
 
-
 However, once a specification is validated, we accept to add new rules progressively.
 
-```
-$ bin/cw.exe --list
-================================================================================
-Specification name: av1hdr10plus
-            detail: HDR10+ AV1 Metadata Handling Specification, 7 December 2022
-https://github.com/AOMediaCodec/av1-hdr10plus/commit/63bacd21bc5f75ea6094fc11a03f0e743366fbdf
-https://aomediacodec.github.io/av1-hdr10plus/
-        depends on: "av1isobmff" specifications.
-================================================================================
-
-================================================================================
-Specification name: av1isobmff
-            detail: AV1 Codec ISO Media File Format Binding v1.2.0, 12 December 2019
-https://github.com/AOMediaCodec/av1-isobmff/commit/ee2f1f0d2c342478206767fb4b79a39870c0827e
-https://aomediacodec.github.io/av1-isobmff/v1.2.0.html
-        depends on: "isobmff" specifications.
-================================================================================
-
-================================================================================
-Specification name: iamf_isobmff
-            detail: IAMF in ISOBMFF
-        depends on: "isobmff" specifications.
-================================================================================
-
-================================================================================
-Specification name: avif
-            detail: AVIF v1.2.0, 8 January 2025
-https://aomediacodec.github.io/av1-avif/v1.2.0.html
-        depends on: "miaf" specifications.
-================================================================================
-
-================================================================================
-Specification name: isobmff
-            detail: ISO Base Media File Format
-MPEG-4 part 12 - ISO/IEC 14496-12 - m17277 (6th+FDAM1+FDAM2+COR1-R4)
-        depends on: none.
-================================================================================
-
-================================================================================
-Specification name: heif
-            detail: HEIF - ISO/IEC 23008-12 - 2nd Edition N18310
-        depends on: "isobmff" specifications.
-================================================================================
-
-================================================================================
-Specification name: gimi
-            detail: GEOINT Imagery Media for ISR - NGA.STND.0076
-        depends on: "isobmff" specifications.
-================================================================================
-
-================================================================================
-Specification name: miaf
-            detail: MIAF (Multi-Image Application Format)
-MPEG-A part 22 - ISO/IEC 23000-22 - w18260 FDIS - Jan 2019
-        depends on: "heif" specifications.
-================================================================================
-
-================================================================================
-Specification name: iamf
-            detail: IAMF v1.1.0
-https://aomediacodec.github.io/iamf/v1.1.0.html
-        depends on: none.
-================================================================================
-```
+Run `bin/cw.exe --list` to see which exact specifications are available in your build.
 
 ## Building
 
@@ -121,7 +71,7 @@ $ make -j
 
 ### Cross-compiling
 
-Simply override CXX to use your target toolchain.
+Simply override `CXX` to use your target toolchain.
 
 Example for a Windows 64 bit target:
 
@@ -145,7 +95,7 @@ $ BIN=bin_32 CXX=i686-linux-gnu-g++-12 make -j4
 ### Emscripten (WASM)
 
 ```
-em++ -std=c++14 -DCW_WASM bin/cw_version.cpp `find src -name '*.cpp'` -Isrc -o ComplianceWarden.js -O3 -s WASM=1 -s EXPORTED_FUNCTIONS=_specFindC,_specCheckC,_specListRulesC,_printVersion,_malloc,_free -s FORCE_FILESYSTEM=1 -s EXIT_RUNTIME=0 -s ALLOW_MEMORY_GROWTH=1 -s EXPORTED_RUNTIME_METHODS=stringToUTF8 -sASSERTIONS --pre-js scripts/wasm-fs-pre.js
+em++ -std=c++14 -DCW_WASM bin/cw_version.cpp `find src -name '*.cpp'` -Isrc -o ComplianceWarden.js -O3 -s WASM=1 -s EXPORTED_FUNCTIONS=_specFindC,_specCheckC,_specListRulesC,_printVersion,_malloc,_free -s FORCE_FILESYSTEM=1 -s EXIT_RUNTIME=0 -s ALLOW_MEMORY_GROWTH=1 -s EXPORTED_RUNTIME_METHODS=stringToUTF8 -s ASSERTIONS -s NO_DISABLE_EXCEPTION_CATCHING --pre-js scripts/wasm-fs-pre.js
 ```
 
 See https://gpac.github.io/ComplianceWarden-wasm/ for a demo.
@@ -207,10 +157,14 @@ To update the test results, uncomment the `# cp "$new" "$ref"` line in the `test
 ### Repository file structure
 
 ```
-check                      Top-level full-test script. Reformats + builds + tests.
+./check                    Top-level full-test script. Reformats + builds + tests.
                            Must pass without error before each commit.
 
-src/                       Source files
+src/                       Source files:
+src/apps/                  - Applications
+src/core/                  - Compliance Warden core
+src/specs/                 - Specification test implementations
+src/utils/                 - Helpers and code shared by specifications
 
 tests/                     Integration tests (tests calling the entry points)
 tests/run                  Entry point for the test script. Usage: "tests/run bin"
