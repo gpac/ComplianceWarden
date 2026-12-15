@@ -122,7 +122,7 @@ The Compliance Warden includes known good tests and known bad tests. This ensure
 
 ### Code formatter (optional)
 
-Install `clang-format`.
+Install `clang-format` (version 23.0.0 or later).
 
 ### Pre-commit: format, build and run tests before committing
 
