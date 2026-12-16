@@ -31,7 +31,7 @@ PointerAlignment: Right
 SortIncludes: true
 SpaceAfterTemplateKeyword: false
 SpaceBeforeParens: false
-SpaceInEmptyBlock: false
+SpaceInEmptyBraces: Never
 IncludeCategories:
   - Regex: '^.*\/.*$'
     Priority: 1000
