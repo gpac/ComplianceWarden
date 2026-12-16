@@ -67,6 +67,7 @@ SRCS_CW_COMMON+=src/specs/iamf_isobmff/iamf_isobmff.cpp
 SRCS_CW_COMMON+=src/specs/avif/avif.cpp src/specs/avif/profiles.cpp src/specs/avif/utils.cpp
 SRCS_CW_COMMON+=src/specs/isobmff/isobmff.cpp
 SRCS_CW_COMMON+=src/specs/heif/heif.cpp
+SRCS_CW_COMMON+=src/specs/uncompressed/uncompressed.cpp
 SRCS_CW_COMMON+=src/specs/gimi/gimi.cpp
 SRCS_CW_COMMON+=src/specs/miaf/miaf.cpp src/specs/miaf/audio.cpp src/specs/miaf/brands.cpp\
   src/specs/miaf/derivations.cpp src/specs/miaf/colours.cpp src/specs/miaf/num_pixels.cpp\
