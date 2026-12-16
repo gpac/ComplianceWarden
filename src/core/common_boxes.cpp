@@ -932,6 +932,18 @@ void parseUuid(IReader *br)
   func(br);
 }
 
+void parseUncC(IReader *br)
+{
+  auto version = br->sym("version", 8);
+  br->sym("flags", 24);
+
+  if(version == 0) {
+    // TODO
+  } else if(version == 1) {
+    br->sym("profile", 32);
+  }
+}
+
 void parseItemContentIDProperty(IReader *br)
 {
   while(!br->empty())
@@ -1074,6 +1086,8 @@ ParseBoxFunc *getParseFunction(uint32_t fourcc)
     return &parseTrun;
   case FOURCC("uuid"):
     return &parseUuid;
+  case FOURCC("uncC"):
+    return &parseUncC;
   }
 
   if(isVisualSampleEntry(fourcc))
