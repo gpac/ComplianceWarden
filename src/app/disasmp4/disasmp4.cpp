@@ -50,7 +50,7 @@ std::string allocLabel(std::string name)
   while(labels.find(r) != labels.end()) {
     ++k;
 
-    char buffer[256]{ };
+    char buffer[256]{};
     snprintf(buffer, sizeof buffer, "%s%d", name.c_str(), k);
     r = buffer;
   }
@@ -62,7 +62,7 @@ std::string allocLabel(std::string name)
 
 void dump(Box const &box, int depth = 0)
 {
-  char fourcc[5]{ };
+  char fourcc[5]{};
 
   for(int i = 0; i < 4; ++i)
     fourcc[i] += char((box.fourcc >> (3 - i) * 8) & 0xff);
@@ -95,7 +95,7 @@ void dump(Box const &box, int depth = 0)
           while(accumulatedBits >= 8) {
             accumulatedBits -= 8;
             auto const val = ((uint8_t *)(&sym.value))[accumulatedBits / 8];
-            char hex[5] = { };
+            char hex[5] = {};
             snprintf(hex, 5, "0x%02X", val);
             println(depth + 1, "db %s", hex);
           }
@@ -120,7 +120,7 @@ void dump(Box const &box, int depth = 0)
 
           auto processNext8bits = [&]() {
             auto const val = ((uint8_t *)(&accumulatedVal))[accumulatedBits / 8 - 1];
-            char hex[5] = { };
+            char hex[5] = {};
             snprintf(hex, 5, "0x%02X", val);
             s += hex;
 
@@ -157,7 +157,7 @@ void dump(Box const &box, int depth = 0)
 
           accumulatedBits = 0;
           accumulatedVal = 0;
-          dbNames = { };
+          dbNames = {};
         }
       }
     }

@@ -8,7 +8,7 @@
 | `av1hdr10plus` | [AV1 HDR10+ Metadata](https://aomediacodec.github.io/av1-hdr10plus/)) |
 | `av1isobmff` | [AV1 ISOBMFF Binding v1.2.0](https://aomediacodec.github.io/av1-isobmff/v1.2.0.html) |
 | `miaf` | Multi-Image Application Format (MPEG-A Part 22, ISO/IEC 23000-22:2019) |
-| `avif` | [AV1 Image File Format (AVIF) v1.2.0](https://aomediacodec.github.io/av1-avif/v1.2.0.html), 8 January 2025 |
+| `avif` | [AV1 Image File Format (AVIF) v1.2.0](https://aomediacodec.github.io/av1-avif/v1.2.0.html) |
 | `heif` | High Efficiency Image File Format (HEIF) (ISO/IEC 23008-12, 2nd edition) |
 | `iamf` | [Immersive Audio Model and Formats (IAMF) v1.1.0](https://aomediacodec.github.io/iamf/v1.1.0.html) |
 | `iamf_isobmff` | IAMF in ISOBMFF |

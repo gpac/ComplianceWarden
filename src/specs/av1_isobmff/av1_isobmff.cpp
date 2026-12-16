@@ -256,7 +256,7 @@ struct SampleGroup {
   uint32_t grouping_type;
   uint32_t sample_description_index;
 };
-struct SampleToGroup : std::vector<SampleGroup> { };
+struct SampleToGroup : std::vector<SampleGroup> {};
 
 std::vector<SampleToGroup> getSampleGroupMapping(const Box &root, IReport *out, uint32_t trackId)
 {
@@ -319,7 +319,7 @@ std::vector<SampleToGroup> getSampleGroupMapping(const Box &root, IReport *out, 
               // Check if sample already exists
               if(res.size() <= last_sample + i) {
                 // Create new SampleToGroup
-                SampleToGroup sampleToGroup{ };
+                SampleToGroup sampleToGroup{};
                 if(group_description_index != 0)
                   sampleToGroup.push_back(sampleGroup);
                 res.push_back(sampleToGroup);
@@ -347,7 +347,7 @@ std::vector<SampleToGroup> getSampleGroupMapping(const Box &root, IReport *out, 
         auto tfhdBoxes = findBoxes(*trafBox, FOURCC("tfhd"));
         if(tfhdBoxes.size() != 1) {
           out->error("%llu 'tfhd' boxes found, when 1 is expected", tfhdBoxes.size());
-          return { };
+          return {};
         }
 
         uint32_t thisTrackId = 0;
@@ -707,7 +707,7 @@ const SpecDesc specAv1ISOBMFF = {
                         for(auto &minfChild : mdiaChild.children)
                           if(minfChild.fourcc == FOURCC("stbl")) {
                             Av1State bsState, av1cState;
-                            AV1CodecConfigurationRecord av1cRef{ };
+                            AV1CodecConfigurationRecord av1cRef{};
                             if(
                               parseAv1Configs(
                                 root, out, trackId, minfChild, bsState, av1cState, av1cRef, false, false, false)) {
@@ -750,7 +750,7 @@ const SpecDesc specAv1ISOBMFF = {
                         for(auto &minfChild : mdiaChild.children)
                           if(minfChild.fourcc == FOURCC("stbl")) {
                             Av1State bsState, av1cState;
-                            AV1CodecConfigurationRecord av1cRef{ };
+                            AV1CodecConfigurationRecord av1cRef{};
                             if(
                               parseAv1Configs(
                                 root, out, trackId, minfChild, bsState, av1cState, av1cRef, false, false, false)) {
@@ -794,7 +794,7 @@ const SpecDesc specAv1ISOBMFF = {
                         for(auto &minfChild : mdiaChild.children)
                           if(minfChild.fourcc == FOURCC("stbl")) {
                             Av1State bsState, av1cState;
-                            AV1CodecConfigurationRecord av1cRef{ };
+                            AV1CodecConfigurationRecord av1cRef{};
                             if(
                               parseAv1Configs(
                                 root, out, trackId, minfChild, bsState, av1cState, av1cRef, false, false, false)) {
@@ -836,7 +836,7 @@ const SpecDesc specAv1ISOBMFF = {
                         for(auto &minfChild : mdiaChild.children)
                           if(minfChild.fourcc == FOURCC("stbl")) {
                             Av1State bsState, av1cState;
-                            AV1CodecConfigurationRecord av1cRef{ };
+                            AV1CodecConfigurationRecord av1cRef{};
                             if(
                               parseAv1Configs(
                                 root, out, trackId, minfChild, bsState, av1cState, av1cRef, false, false, false)) {
@@ -882,7 +882,7 @@ const SpecDesc specAv1ISOBMFF = {
                         for(auto &minfChild : mdiaChild.children)
                           if(minfChild.fourcc == FOURCC("stbl")) {
                             Av1State bsState, av1cState;
-                            AV1CodecConfigurationRecord av1cRef{ };
+                            AV1CodecConfigurationRecord av1cRef{};
                             if(
                               parseAv1Configs(
                                 root, out, trackId, minfChild, bsState, av1cState, av1cRef, false, false, false)) {
@@ -923,7 +923,7 @@ const SpecDesc specAv1ISOBMFF = {
                         for(auto &minfChild : mdiaChild.children)
                           if(minfChild.fourcc == FOURCC("stbl")) {
                             Av1State bsState, av1cState;
-                            AV1CodecConfigurationRecord av1cRef{ };
+                            AV1CodecConfigurationRecord av1cRef{};
                             parseAv1Configs(
                               root, out, trackId, minfChild, bsState, av1cState, av1cRef, true, false, false);
                           }
@@ -950,7 +950,7 @@ const SpecDesc specAv1ISOBMFF = {
                         for(auto &minfChild : mdiaChild.children)
                           if(minfChild.fourcc == FOURCC("stbl")) {
                             Av1State bsState, av1cState;
-                            AV1CodecConfigurationRecord av1cRef{ };
+                            AV1CodecConfigurationRecord av1cRef{};
                             parseAv1Configs(
                               root, out, trackId, minfChild, bsState, av1cState, av1cRef, false, true, false);
                           }
@@ -980,7 +980,7 @@ const SpecDesc specAv1ISOBMFF = {
                         for(auto &minfChild : mdiaChild.children)
                           if(minfChild.fourcc == FOURCC("stbl")) {
                             Av1State bsState, av1cState;
-                            AV1CodecConfigurationRecord av1cRef{ };
+                            AV1CodecConfigurationRecord av1cRef{};
                             if(
                               parseAv1Configs(
                                 root, out, trackId, minfChild, bsState, av1cState, av1cRef, false, false, false)) {
@@ -1017,7 +1017,7 @@ const SpecDesc specAv1ISOBMFF = {
                         for(auto &minfChild : mdiaChild.children)
                           if(minfChild.fourcc == FOURCC("stbl")) {
                             Av1State bsState, av1cState;
-                            AV1CodecConfigurationRecord av1cRef{ };
+                            AV1CodecConfigurationRecord av1cRef{};
                             parseAv1Configs(
                               root, out, trackId, minfChild, bsState, av1cState, av1cRef, false, false, true);
                           }
@@ -1033,7 +1033,7 @@ const SpecDesc specAv1ISOBMFF = {
       "configOBUs does not contain a Sequence Header OBU, this box with colour_type set\n"
       "to nclx SHALL be present.",
       "assert-6056f4f8", // TODO: merged with assert-6056f4f8 (and possible other new rules from v)
-      [](Box const & /*root*/, IReport * /*out*/) { } },
+      [](Box const & /*root*/, IReport * /*out*/) {} },
     { "Section 2.3.4\n"
       "The CleanApertureBox clap SHOULD not be present.", // TODO: removed in AV1-ISOBMFF 1.3.0
       [](Box const &root, IReport *out) {
@@ -1117,8 +1117,8 @@ const SpecDesc specAv1ISOBMFF = {
           }
 
           // See if MDCV and CLL are present in this sample
-          MDCV in_sample_mdcv{ };
-          CLL in_sample_cll{ };
+          MDCV in_sample_mdcv{};
+          CLL in_sample_cll{};
           for(auto sampleIndex = 0u; sampleIndex < samples.size(); sampleIndex++) {
             BoxReader br;
             br.br = BitReader{ samples[sampleIndex].position, (int)samples[sampleIndex].size };
@@ -1192,8 +1192,8 @@ const SpecDesc specAv1ISOBMFF = {
             }
 
             // Parse obu array in this av1C box
-            MDCV in_av1C_mdcv{ };
-            CLL in_av1C_cll{ };
+            MDCV in_av1C_mdcv{};
+            CLL in_av1C_cll{};
 
             for(auto &av1c : av1cBoxes) {
               bool isMetadata = false;
